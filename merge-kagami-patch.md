@@ -38,7 +38,7 @@ current_router, dest_router, current_inputvc, next_router, next_inputvc
 For the `current_inputvc` and `next_inputvc` parameters, specify relative VC numbers within each message class.
 For example, if there are three message classes and each class uses two VCs, specify 0 or 1 for `current_inputvc` and `next_inputvc`.
 
-If -1 is specified for `next_inputvc`, the next VC number to be used is selected in a round-robin fashion.
+If -1 is specified for `next_inputvc`, the next VC number to be used is selected in a round-robin method.
 
 # Docker image
 
