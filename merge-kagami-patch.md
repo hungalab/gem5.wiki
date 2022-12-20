@@ -8,6 +8,38 @@ http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6558406&isnumber=6558393
 
 https://github.com/hungalab/gem5/tree/merge-kagami-patch
 
+# Customize
+
+Add options.
+
+* `--number_of_pipe_stages=<N>` : Specify the number of pipeline stages (`<N>`) of the router. This changes the router's latency.
+* `--use_routing_file` : Use custom routing file specified by `--routing_file`.
+* `--routing_file=<FILENAME>` : Specify custom routing file (`<FILENAME>`).
+
+## Custom routing file
+
+A custom routing file is a text file as shown below.
+
+```
+0, 1, 0, 1, -1
+0, 1, 1, 1, -1
+0, 1, 2, 1, -1
+0, 1, 3, 1, -1
+0, 2, 0, 1, -1
+0, 2, 1, 1, -1
+```
+
+The meaning of each line is as follows.
+
+```
+current_router, dest_router, current_inputvc, next_router, next_inputvc
+```
+
+For the `current_inputvc` and `next_inputvc` parameters, specify relative VC numbers within each message class.
+For example, if there are three message classes and each class uses two VCs, specify 0 or 1 for `current_inputvc` and `next_inputvc`.
+
+If -1 is specified for `next_inputvc`, the next VC number to be used is selected in a round-robin fashion.
+
 # Docker image
 
 https://github.com/hungalab/gem5/pkgs/container/gem5/59827688?tag=merge-kagami-patch
